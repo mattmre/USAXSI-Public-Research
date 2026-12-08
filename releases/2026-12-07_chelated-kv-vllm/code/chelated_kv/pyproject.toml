@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68", "wheel", "torch>=2.4"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "chelated-kv"
+version = "1.0.0"
+description = "Zero-metadata pre-RoPE key-phase correction, frozen 15.0 dB SQNR router, and 2.69-bit E8 lattice PagedAttention for vLLM 0.34.0"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "Apache-2.0"}
+dependencies = [
+    "numpy>=1.24",
+    "torch>=2.4",
+]
+
+[project.optional-dependencies]
+vllm = ["vllm==0.34.0"]
+
+[project.entry-points."vllm.general_plugins"]
+chelated_kv = "chelated_kv.vllm_plugin:register_vllm_plugin"

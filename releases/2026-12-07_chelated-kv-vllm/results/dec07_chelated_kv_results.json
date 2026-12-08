@@ -1,0 +1,260 @@
+{
+  "release_date": "2026-12-07",
+  "paper_id": "phase-before-precision-chelated-kv-vllm",
+  "software": {
+    "vllm_version": "0.34.0",
+    "paged_cuda_extensions": [
+      "_inv4_v2_cuda",
+      "_e8_paged_cuda",
+      "_d4_q16_smem_lut_cuda"
+    ],
+    "cuda_architectures": [
+      "sm_80",
+      "sm_86",
+      "sm_89",
+      "sm_90",
+      "sm_100",
+      "sm_120"
+    ],
+    "paged_extension_register_spills_bytes": 0
+  },
+  "equivalence_4k_to_16k_a100": {
+    "hardware": "NVIDIA A100-SXM4-80GB",
+    "contexts_tokens": [
+      4096,
+      8192,
+      16384
+    ],
+    "total_live_inferences": 24768,
+    "paired_item_rows": 9792,
+    "calibration_64gram_overlap": 0,
+    "arms": [
+      {
+        "model": "Qwen/Qwen2.5-7B-Instruct",
+        "arm": "bf16_kv",
+        "paired_n": 5184,
+        "kv_tokens": 1011712,
+        "fractional_mean_pct": 79.0413,
+        "strict_em_pct": 71.3735
+      },
+      {
+        "model": "Qwen/Qwen2.5-7B-Instruct",
+        "arm": "inv4_fp8_v2",
+        "paired_n": 5184,
+        "kv_tokens": 2035712,
+        "kv_ratio": 2.012,
+        "fractional_mean_pct": 79.0201,
+        "strict_em_pct": 70.6404,
+        "fractional_delta_pp": -0.0212,
+        "fractional_ci95_pp": [
+          -1.0996,
+          1.0571
+        ],
+        "strict_mcnemar_p": 0.23818,
+        "equivalence_3pp_pass": true
+      },
+      {
+        "model": "Qwen/Qwen2.5-7B-Instruct",
+        "arm": "kl_clipped_stock_fp8",
+        "paired_n": 5184,
+        "kv_tokens": 1986560,
+        "kv_ratio": 1.964,
+        "fractional_mean_pct": 75.436,
+        "strict_em_pct": 64.4676,
+        "fractional_delta_pp": -3.6053,
+        "fractional_ci95_pp": [
+          -4.9075,
+          -2.307
+        ],
+        "strict_mcnemar_p": 7.9272e-20,
+        "subgroup_strict_mcnemar_p": {
+          "8k": 5.0354e-14,
+          "16k": 2.7773e-15,
+          "vt_multihop": 2.8936e-11
+        },
+        "equivalence_3pp_pass": false
+      },
+      {
+        "model": "unsloth/Meta-Llama-3.1-8B-Instruct",
+        "arm": "bf16_kv",
+        "paired_n": 4608,
+        "kv_tokens": 440320,
+        "fractional_mean_pct": 71.1241,
+        "strict_em_pct": 68.4245
+      },
+      {
+        "model": "unsloth/Meta-Llama-3.1-8B-Instruct",
+        "arm": "inv4_fp8_v2",
+        "paired_n": 4608,
+        "kv_tokens": 883712,
+        "kv_ratio": 2.007,
+        "fractional_mean_pct": 70.4753,
+        "strict_em_pct": 67.4696,
+        "fractional_delta_pp": -0.6489,
+        "fractional_ci95_pp": [
+          -1.645,
+          0.3581
+        ],
+        "strict_mcnemar_p": 0.10107,
+        "equivalence_3pp_pass": true
+      }
+    ]
+  },
+  "dynamic_fp8_per_token_head_32k_l4": {
+    "hardware": "NVIDIA L4-24GB",
+    "model": "Qwen/Qwen2.5-7B-Instruct",
+    "context_tokens": 32768,
+    "paired_n": 48,
+    "bf16_kv_slots": 70656,
+    "inv4_fp8_v2_kv_slots": 139264,
+    "fp8_per_token_head_kv_slots": 137024,
+    "bf16_score_pct": 78.96,
+    "inv4_fp8_v2_score_pct": 77.08,
+    "fp8_per_token_head_score_pct": 0.0,
+    "ttft_slowdown_vs_inv4": 2.76,
+    "strict_mcnemar_p": 4.657e-10
+  },
+  "frozen_15db_router_census": {
+    "frozen_rule": "wikitext103_4k_peak_layer_fp8_sqnr_gain_db >= 15.0 (derived from prior 6-model calibration, frozen before 15-model census)",
+    "unseen_models": 15,
+    "distinct_families": 13,
+    "native_cuda_models": 12,
+    "reference_hook_models": [
+      "zai-org/GLM-4-9B-0414",
+      "tiiuae/Falcon3-7B-Instruct",
+      "HuggingFaceTB/SmolLM2-1.7B-Instruct"
+    ],
+    "total_live_inferences": 4320,
+    "accuracy_pct": 93.33,
+    "false_negatives": 0,
+    "specificity_pct": 91.67,
+    "true_positives": [
+      {
+        "model": "Qwen/Qwen2.5-1.5B-Instruct",
+        "peak_sqnr_db": 37.1,
+        "bf16_pct": 72.29,
+        "stock_fp8_pct": 16.67,
+        "inv4_fp8_pct": 71.77,
+        "exec_path": "compiled_cuda"
+      },
+      {
+        "model": "Qwen/Qwen2.5-Math-7B-Instruct",
+        "peak_sqnr_db": 33.92,
+        "bf16_pct": 65.21,
+        "stock_fp8_pct": 13.75,
+        "inv4_fp8_pct": 65.52,
+        "exec_path": "compiled_cuda"
+      },
+      {
+        "model": "zai-org/GLM-4-9B-0414",
+        "peak_sqnr_db": 18.24,
+        "bf16_pct": 78.02,
+        "stock_fp8_pct": 71.88,
+        "stock_fp8_drop_pp": -6.15,
+        "stock_fp8_drop_mcnemar_p": 0.125,
+        "inv4_fp8_pct": 79.48,
+        "inv4_recovery_vs_fp8_pp": 7.6,
+        "inv4_recovery_mcnemar_p": 0.03125,
+        "exec_path": "pytorch_reference_hook"
+      }
+    ],
+    "isotropic_overcentering_negative_control": {
+      "model": "NousResearch/Hermes-3-Llama-3.1-8B",
+      "peak_sqnr_db": 9.39,
+      "bf16_pct": 76.67,
+      "stock_fp8_pct": 74.69,
+      "forced_inv4_pct": 68.44,
+      "forced_inv4_delta_vs_bf16_pp": -8.23
+    }
+  },
+  "hbm_oversubscription_2x2_factorial_a100_c16": {
+    "hardware": "NVIDIA A100-SXM4-40GB",
+    "model": "Qwen/Qwen2.5-7B-Instruct",
+    "concurrency": 16,
+    "total_sessions": 576,
+    "regimes": [
+      {
+        "regime": "1x_fit_0p95",
+        "bf16_succ_per_gpu_hr": 3182.4,
+        "inv4_succ_per_gpu_hr": 3981.8,
+        "inv4_lift_pct": 25.12,
+        "inv4_lcb95_pct": 12.91
+      },
+      {
+        "regime": "2x_oversub_2p13",
+        "bf16_succ_per_gpu_hr": 1666.8,
+        "inv4_succ_per_gpu_hr": 3602.4,
+        "inv4_lift_pct": 116.12,
+        "inv4_lcb95_pct": 58.48,
+        "disk_paging_marginal_pct": -38.99,
+        "disk_paging_ci95_pct": [
+          -65.23,
+          -11.62
+        ]
+      },
+      {
+        "regime": "4x_oversub_4p27",
+        "bf16_succ_per_gpu_hr": 643.4,
+        "inv4_succ_per_gpu_hr": 1593.8,
+        "inv4_lift_pct": 147.73,
+        "inv4_lcb95_pct": 57.64,
+        "disk_paging_marginal_pct": -38.98,
+        "disk_paging_ci95_pct": [
+          -78.57,
+          69.02
+        ]
+      }
+    ]
+  },
+  "e8_2p69bit_blackwell_vllm_benchmark": {
+    "hardware": "NVIDIA RTX PRO 6000 Blackwell (98 GB, SM_120)",
+    "model": "Qwen/Qwen2.5-Coder-32B-Instruct-AWQ",
+    "kv_slab_gib": 65.7,
+    "default_chunk_kv_pool_tokens": {
+      "bf16": 240128,
+      "fp8": 522240,
+      "turboquant_3bit_nc": 1061376,
+      "chelated_q4q2_3p125": 1276096,
+      "chelated_asym_2p69_e8": 1470272
+    },
+    "ruler32k_single_pass_prefill_n60": {
+      "chelated_asym_2p69_kv_pool": 1330624,
+      "capacity_vs_bf16": 5.54,
+      "bf16_pct": 94.33,
+      "fp8_pct": 94.17,
+      "turboquant_3bit_nc_pct": 94.0,
+      "chelated_asym_2p69_pct": 94.0
+    },
+    "capacity_crossover_decode_tok_s": {
+      "ws_590k": {
+        "fp8": 14.78,
+        "turboquant_3bit_nc": 52.79,
+        "chelated_q4q2_3p125": 80.15,
+        "chelated_asym_2p69_e8": 87.52
+      },
+      "ws_786k": {
+        "fp8": 12.96,
+        "turboquant_3bit_nc": 52.83,
+        "chelated_q4q2_3p125": 80.14,
+        "chelated_asym_2p69_e8": 87.54
+      }
+    }
+  },
+  "qwen4_35b_a3b_fp64_d256_boundary": {
+    "model": "Qwen/Qwen4-35B-A3B",
+    "qsa_layers_streamed": 10,
+    "head_dim": 256,
+    "rotary_dim": 64,
+    "max_abs_mu_pre": 4.302,
+    "vanilla_fp8_sqnr_db": 31.51,
+    "inv4_fp8_sqnr_db": 32.158,
+    "vanilla_fp8_kl_nats": 5.385e-05,
+    "inv4_fp8_kl_nats": 4.141e-05,
+    "simulated_nvfp4_sqnr_db": 20.501,
+    "simulated_inv4_nvfp4_sqnr_db": 21.131,
+    "simulated_nvfp4_kl_nats": 0.0004951,
+    "simulated_nvfp4_cosine": 0.999196,
+    "same_checkpoint_microbatch_128_vs_2048_kl_floor_nats": 0.112301,
+    "same_checkpoint_microbatch_128_vs_2048_top1_agreement_pct": 93.75
+  }
+}

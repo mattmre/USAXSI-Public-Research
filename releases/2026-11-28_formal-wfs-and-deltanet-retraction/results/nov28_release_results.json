@@ -1,0 +1,57 @@
+{
+  "release_date": "2026-11-28",
+  "formal_verification": {
+    "lean_modules": 12,
+    "theorem_declarations": 105,
+    "private_helper_lemmas": 12,
+    "sorries": 0,
+    "native_decide_uses": 0,
+    "external_kernel": "nanoda_bin 0.4.32",
+    "external_kernel_declarations_verified": 25792,
+    "permitted_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "papers": [
+    {
+      "paper_id": "proof-carrying-incremental-wfs",
+      "checkpoints_verified": 1270000,
+      "mismatches_vs_van_gelder_fixpoint": 0,
+      "forged_certificates_accepted": "0 / 492",
+      "ek5_pcc_5k_nodes": {
+        "mean_cert_bytes": 94.1,
+        "mean_verify_ms": 0.0198
+      },
+      "ek5_pcc_10k_nodes": {
+        "mean_cert_bytes": 88.9,
+        "mean_verify_ms": 0.0237,
+        "p95_verify_work_pct": 0.2
+      },
+      "openalex_beyond_1hop_unflagged_exposure": {
+        "unflagged_affected_works": 528,
+        "total_beyond_1hop_affected_works": 646,
+        "pct": 81.73
+      },
+      "acyclic_sqlite_baseline": "Native C SQLite WITH RECURSIVE executes 5K-node monotone reachability in 0.093 ms (tying on acyclic graphs) but scores 0.0% recall on unfounded positive cycles and non-monotonic stratified negations."
+    },
+    {
+      "paper_id": "operator-exact-deltanet-retraction",
+      "model": "Qwen/Qwen3.5-2B-Base (18 GatedDeltaNet + 6 full-attention layers)",
+      "numerical_operator_error": 6.5e-09,
+      "p4_hidden_state_probe_auroc_before": 1.0,
+      "p4_hidden_state_probe_auroc_after": 0.5661,
+      "scope_boundary": "When prompts can be reordered so mutable spans sit at the tail, volatile-tail prefix truncation achieves exact 0.5000 AUROC and 0.00000 KL in 74.1 ms (2.0x faster); Chunked-WY retraction applies strictly to append-only chronological streams."
+    },
+    {
+      "paper_id": "simpler-baselines-and-falsification",
+      "retired_hypotheses": [
+        "QSCCI steering vectors failed fp32 unseen-code invariance against nuisance-balanced CAA across Qwen2.5-1.5B, SmolLM2-1.7B, and phi-2 (n=260 contrast families)",
+        "ZeroMu cross-space alignment tied classical CenteredProcrustes",
+        "2-parameter per-source affine calibration recovered 90.8%-95.8% of full CSLS hubness gains across continuous and quantized shards",
+        "Deterministic 0.167%-FPR zero-ML DLP floor matched learned output-exfiltration overlays within <= +0.5 pp"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "release_date": "2026-12-01",
+  "papers": [
+    {
+      "paper_id": "cyclotomic-hexasphere-e8-root-repair",
+      "verified_results": "AVX2 Tile32-IP-SoA QK^T 2.48x over F16C FP16 at L=524,288; Prime-Ring certified router 2.198x worst-prime speedup over Fair Exact B&B (0 mismatches); Voronoi E8/qE8 -17.3% to -24.7% NLL vs Lloyd at 2.30-2.79 bpd; 11 standalone zero-Mathlib Lean 4 subrank/5-site theorems.",
+      "negative_controls": "Global cyclotomic surrogate averaging falsified on real anisotropic LLM heads; d=64 2-block negative boundary."
+    },
+    {
+      "paper_id": "ghostkv-conformal-paging",
+      "verified_results": "Positionally pinned GhostKV + conformal Haar OR-gated demand paging: 0/32 addressed silent misses on Llama-3.1-8B and Qwen2.5-7B (+40.6 pp / +53.1 pp vs regex text fetch); 64 unique 5.5K-token sessions in 0.348 GiB at 100% EM on unbuffered PCIe Gen4 NVMe.",
+      "negative_controls": "Uncalibrated 3B Haar thresholds do not transfer blindly to 7B-8B codebases; speculative SSD drafting, raw causal-LM mean pooling, and hybrid DeltaNet KV-only suspend falsified."
+    },
+    {
+      "paper_id": "four-layer-neutralization",
+      "verified_results": "Stateless Merkle-PCC WFS (1,158.9 B mean certificate, 0.543 ms p95 verify at 1K nodes; 0/3.12M errors, 0/1,000 forgeries) + parallel 28-layer Merkle KV handoff (0/300 bad mounts, 0.998 ms p95 verify on 8 MiB stripes, 3.04x faster 9K resume).",
+      "negative_controls": "Algebraic O(dh) GhostKV centroid downdate retains 1.0000 held-out probe AUROC even with a 16-token collar (cannot provide privacy erasure); stateless Merkle 100K-node unbatched Python verify (4.55 ms p95) exceeds the 1.0 ms target."
+    },
+    {
+      "paper_id": "active-storage-and-falsification",
+      "verified_results": "Active hub-query backfill, conformal cascade routing, MoE lookahead prefetching, and unbuffered PCIe NVMe coalescing pass pre-registered gates.",
+      "negative_controls": "Seven storage/quantization candidates retired against matched int8, RaBitQ, and unbuffered baselines (including 0.88x Python mmap 1-bit disk scan vs int8)."
+    },
+    {
+      "paper_id": "e8-real-activation-cpu-reuse-closeout",
+      "verified_results": "Pure negative-result closeout across 6 studies and 156 WikiText-2 articles.",
+      "negative_controls": "Across 589,824 disjoint eight-dimensional activation blocks (24 articles x 512 tokens x 48 8D blocks/token) on AMD EPYC 7B12 and Intel Xeon under GCC 13.3 and Clang 18.1, branchless direct E8 decoding dominates memoized codeword reuse at every threshold."
+    },
+    {
+      "paper_id": "editable-memory-controls-and-leech-shells",
+      "verified_results": "Exact Ramanujan-Golay Leech shell identity verified for n = 0..32; Lean 4 AttentionKL.lean causal KL Taylor remainder proof; equal-byte (4.299 bpd) Leech Lambda_24 reduces causal attention KL by 8.3%-13.3% vs E8^3 on Qwen2.5-7B and Llama-3.1-8B.",
+      "negative_controls": "31 KiB / 0.26 ms CPU lexical control matches or beats 461 KiB / 286 ms hidden-state editor on WikiBigEdit; CPU-only Leech per-token restore runs at 0.54 tok/s vs 17.6-19.4 tok/s dense."
+    },
+    {
+      "paper_id": "reassessment-edetectors-and-cross-space-audits",
+      "verified_results": "Kadane-Monoid Merkle alarm ledgers with O(log N) selective disclosure, PPI-calibrated judge bounds, and synchronized extractive span handoffs.",
+      "negative_controls": "Simulation-calibrated Shiryaev-Roberts thresholds demoted from anytime-valid to fixed-horizon ARL after strict p1-free Ville supermartingale audit on real uninjected shifts (12.8%-38.3% power at 200 labels)."
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "release_date": "2026-08-26",
+  "paper_count": 10,
+  "papers": [
+    {
+      "paper_id": "representation-migration",
+      "title": "Representation Migration in Dense Retrieval: Oracle-Governed Compatibility Across Versioned Embedding Spaces",
+      "area": "Dense Retrieval",
+      "scope_boundary": "Oracle-governed compatibility framework across versioned embedding spaces with historical diagnostic boundaries; full re-embedding remains the reference oracle."
+    },
+    {
+      "paper_id": "adaptive-chelation-road-course",
+      "title": "Adaptive Chelation for Dense Retrieval: A Constructed Positive Control and a Road-Course Safety Boundary",
+      "area": "Dense Retrieval",
+      "scope_boundary": "Deterministic constructed positive control paired with bounded road-course diagnostics showing no default general-query promotion."
+    },
+    {
+      "paper_id": "hybrid-teacher-distillation",
+      "title": "Hybrid Teacher Distillation with Homeostatic Correction for Adaptive Retrieval",
+      "area": "Distillation Boundaries",
+      "scope_boundary": "Homeostatic target-construction specification and unit-tested loss surfaces; multi-corpus retrieval gain not claimed."
+    },
+    {
+      "paper_id": "seal-eggroll-adaptation",
+      "title": "Self-Adapting Chelation with SEAL-Guided Directives and Low-Rank Evolution Strategies",
+      "area": "Low-Rank Adaptation",
+      "scope_boundary": "Conjunctive gate specification for directive-guided low-rank evolution; candidate promotion remains gated pending matched multi-corpus benchmarks."
+    },
+    {
+      "paper_id": "adaptive-overlays",
+      "title": "Adaptive Overlays for Evidence-Governed Test-Time Computation",
+      "area": "Test-Time Compute",
+      "scope_boundary": "Content-addressed ephemeral test-time compute allocation model and decision invariants; deployment quality-per-cost lift not claimed."
+    },
+    {
+      "paper_id": "attnres-retrieval-adapters",
+      "title": "Depth-Selective Residual Routing for Dense Retrieval: Block Attention Residual Adapters under Cross-Domain and Quantization Controls",
+      "area": "Residual Adapters",
+      "scope_boundary": "Block attention residual routing mechanism evaluated under domain-shift and quantization controls with mixed empirical transfer."
+    },
+    {
+      "paper_id": "liquified-lattice",
+      "title": "Liquified Lattice: A Reversible Evidence Substrate for Retrieval Systems Under Drift",
+      "area": "Reversible State",
+      "scope_boundary": "Bitemporal reversible evidence-substrate architecture with versioned rollback invariants and controlled static-baseline falsifiers."
+    },
+    {
+      "paper_id": "storage-resident-graphs",
+      "title": "Storage-Resident Graphs and Near-Data Fitness: An Evidence-Bounded Architecture for Retrieval, Routing, and Candidate Evaluation",
+      "area": "Near-Data Compute",
+      "scope_boundary": "Analytical placement-fitness model and software transport baselines; custom computational-storage hardware performance not claimed."
+    },
+    {
+      "paper_id": "evidence-governed-variation",
+      "title": "Evidence-Governed Variation: Correction-Aware Memory Under External Authority",
+      "area": "Governed Memory",
+      "scope_boundary": "Cryptographically chained external-authority memory architecture and completed 960-attempt negative Qwen3.5-2B commissioning study (0/343 semantic passes)."
+    },
+    {
+      "paper_id": "evidence-kernel-and-prime-mesh",
+      "title": "Evidence Kernels and Prime Meshes: Observability, Interaction, and the Flattening Control",
+      "area": "Structured Evidence",
+      "scope_boundary": "Typed interaction-observability kernel and equal-capacity flattening control closing naive prime-ring stacking capacity claims."
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you reference these preprints, CUDA kernels, formal proofs, verifiers, or benchmark summaries, please cite USA Nexus Super Intelligence (XSI)."
+title: "USAXSI Public Research: Preprints, CUDA Kernels, Lean 4 Proofs, Verifiers, and Empirical Results (2025-2026)"
+authors:
+  - name: "USA Nexus Super Intelligence (XSI)"
+    website: "https://usaxsi.com"
+repository-code: "https://github.com/mattmre/USAXSI-Public-Research"
+url: "https://usaxsi.com/research/"
+license: Apache-2.0
+date-released: "2026-12-07"
