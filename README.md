@@ -6,10 +6,11 @@ All artifacts are organized chronologically by release cohort under [`releases/`
 
 ---
 
-## Chronological Release Overview (`8` Releases · `31` Preprints)
+## Chronological Release Overview (`9` Releases · `32` Preprints)
 
 | Release Cohort | Release Directory | Preprints | Released Code, Verifiers & Formal Proofs | Results |
 | :---: | :--- | :---: | :--- | :---: |
+| **`2026-12-09`** | [`releases/2026-12-09_small-gpu-1m-exact-bf16/`](releases/2026-12-09_small-gpu-1m-exact-bf16/) | `1` | [`mattmre/inkling-1m-exact-bf16`](https://github.com/mattmre/inkling-1m-exact-bf16) — Unmodified native checkpoint + 3-tier exact-BF16 sparse pager, lossless 6-bit/4-bit scale expansion, 8-break `PIECEWISE` graphs & `SM_86` Triton split-K paged attention locking `1M` context (`6/6`) and `197.55 tok/s` dense `128K` on `1× 24 GB RTX 3090` | [`RESULTS.md`](releases/2026-12-09_small-gpu-1m-exact-bf16/results/RESULTS.md) |
 | **`2026-12-07`** | [`releases/2026-12-07_chelated-kv-vllm/`](releases/2026-12-07_chelated-kv-vllm/) | `1` | [`chelated_kv/`](releases/2026-12-07_chelated-kv-vllm/code/chelated_kv/) — 3 zero-spill 6-arch paged CUDA extensions (`sm_80..sm_120`), `0.000 bpd` pre-RoPE register fold, `2.69-bit` $E_8$ PagedAttention, frozen `15.0 dB` SQNR router & `vLLM 0.34.0` V1 backends | [`RESULTS.md`](releases/2026-12-07_chelated-kv-vllm/results/RESULTS.md) |
 | **`2026-12-01`** | [`releases/2026-12-01_lattice-paging-and-neutralization/`](releases/2026-12-01_lattice-paging-and-neutralization/) | `7` | [`AttentionKL.lean`](releases/2026-12-01_lattice-paging-and-neutralization/code/AttentionKL.lean) & [`verify_ramanujan_leech_shells.py`](releases/2026-12-01_lattice-paging-and-neutralization/code/verify_ramanujan_leech_shells.py) — Lean 4 causal attention-KL bounds & exact Leech lattice shell verification ($n = 0 \dots 32$) | [`RESULTS.md`](releases/2026-12-01_lattice-paging-and-neutralization/results/RESULTS.md) |
 | **`2026-11-28`** | [`releases/2026-11-28_formal-wfs-and-deltanet-retraction/`](releases/2026-11-28_formal-wfs-and-deltanet-retraction/) | `3` | [`formal/ChelatedFormal/`](releases/2026-11-28_formal-wfs-and-deltanet-retraction/code/formal/) — `12` Lean 4 modules (`105` theorems, `0 sorry`, `25,792` external `nanoda_bin` kernel declarations) & `Ek5RefCli.lean` | [`RESULTS.md`](releases/2026-11-28_formal-wfs-and-deltanet-retraction/results/RESULTS.md) |
@@ -23,7 +24,13 @@ Machine-readable index and SHA-256 digests: [`RELEASE_INDEX.json`](RELEASE_INDEX
 
 ---
 
-## Preprint Catalog (`31` Manuscripts)
+## Preprint Catalog (`32` Manuscripts)
+
+### 2026-12-09 — One-Million-Token Exact-BF16 Context on a Single 24 GB GPU
+
+| # | Preprint Title | Area | Formats |
+| --: | :--- | :--- | :---: |
+| 1 | **One-Million-Token Exact-BF16 Context on a Single 24 GB GPU: Lossless Scale Expansion, Piecewise Sliding-Window Capture, and Three-Tier Sparse Paging for Inkling-2-Mini** | Consumer-GPU Long-Context Serving | [Markdown](releases/2026-12-09_small-gpu-1m-exact-bf16/papers/inkling-1m-exact-bf16-rtx3090/manuscript.md) · [PDF](releases/2026-12-09_small-gpu-1m-exact-bf16/papers/inkling-1m-exact-bf16-rtx3090/paper.pdf) · [BibTeX](releases/2026-12-09_small-gpu-1m-exact-bf16/papers/inkling-1m-exact-bf16-rtx3090/citation.bib) · [Code](https://github.com/mattmre/inkling-1m-exact-bf16) |
 
 ### 2026-12-07 — Zero-Metadata Key-Phase Correction, Frozen SQNR Routing & 2.69-Bit E8 PagedAttention for vLLM
 

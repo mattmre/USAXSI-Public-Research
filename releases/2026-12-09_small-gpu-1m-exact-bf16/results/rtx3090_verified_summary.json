@@ -1,0 +1,471 @@
+{
+  "schema": "inkling_exact_bf16_rtx3090_summary_v1",
+  "date": "2026-12-09",
+  "hardware": {
+    "gpu": "NVIDIA GeForce RTX 3090",
+    "vram_mib": 24576,
+    "architecture": "SM86",
+    "pcie": "4.0 x16",
+    "host_ram_gib": 63.9,
+    "process_ram_cap_gib": 31.0
+  },
+  "stack": {
+    "model": "Inkling-2-Mini-Derisked",
+    "trained_max_position_embeddings": 1048576,
+    "weight_quant_fraction": 0.0,
+    "kv_quant_fraction": 0.0,
+    "kv_dtype": "bfloat16",
+    "engine": "vLLM 0.35.0",
+    "torch": "2.14.0+cu130",
+    "humming_kernels": "0.1.20",
+    "triton": "3.8.0"
+  },
+  "constraints": {
+    "oom_count": 0,
+    "killed_approach_counters_all_zero": true,
+    "overnight_nvme_write_gib": 104.74,
+    "overnight_nvme_write_cap_gib": 150.0,
+    "overnight_nvme_write_fraction_of_cap": 0.698,
+    "overnight_nvme_read_gib": 110.63
+  },
+  "rows": [
+    {
+      "label": "short_t3",
+      "prompt_tokens": 40,
+      "prompt_tokens_approximate": true,
+      "mode": "8-break PIECEWISE + FULL DSpark",
+      "exact_keys": null,
+      "exact_keys_possible": null,
+      "ttft_s": 0.12,
+      "prefill_tok_s": null,
+      "decode_tok_s_avg": 86.05,
+      "decode_tok_s_peak": null,
+      "vram_hit_rate": 1.0,
+      "nvme_write_mib": 0.0,
+      "nvme_read_mib": 0.0
+    },
+    {
+      "label": "4k",
+      "prompt_tokens": 3360,
+      "mode": "exact global Triton slab",
+      "exact_keys": 6,
+      "exact_keys_possible": 6,
+      "ttft_s": 1.21,
+      "prefill_tok_s": 2776,
+      "decode_tok_s_avg": 164.71,
+      "decode_tok_s_peak": null,
+      "vram_hit_rate": 1.0,
+      "nvme_write_mib": 0.0,
+      "nvme_read_mib": 0.0
+    },
+    {
+      "label": "64k",
+      "prompt_tokens": 64416,
+      "mode": "sparse topk=64, Tier 0 VRAM",
+      "exact_keys": 6,
+      "exact_keys_possible": 6,
+      "ttft_s": 39.5,
+      "prefill_tok_s": 1629,
+      "decode_tok_s_avg": 108.11,
+      "decode_tok_s_peak": null,
+      "vram_hit_rate": 1.0,
+      "nvme_write_mib": 0.0,
+      "nvme_read_mib": 0.0,
+      "baseline_decode_tok_s": 9.45
+    },
+    {
+      "label": "128k_phase1",
+      "prompt_tokens": 127479,
+      "mode": "dense BF16 + FULL_DECODE_ONLY",
+      "exact_keys": 6,
+      "exact_keys_possible": 6,
+      "ttft_s": 118.3,
+      "prefill_tok_s": 1078,
+      "decode_tok_s_avg": 197.55,
+      "decode_tok_s_peak": null,
+      "vram_hit_rate": 1.0,
+      "nvme_write_mib": 0.0,
+      "nvme_read_mib": 0.0
+    },
+    {
+      "label": "256k",
+      "prompt_tokens": 257850,
+      "mode": "sparse topk=64, Tier 0 + inclusive Tier 1",
+      "exact_keys": 6,
+      "exact_keys_possible": 6,
+      "ttft_s": 167.8,
+      "prefill_tok_s": 1537,
+      "decode_tok_s_avg": 51.42,
+      "decode_tok_s_peak": 63.4,
+      "vram_hit_rate": 0.362,
+      "nvme_write_mib": 0.0,
+      "nvme_read_mib": 0.0,
+      "decode_pcie_stall_ms_per_step": 1.55,
+      "wave2_decode_tok_s": 16.95
+    },
+    {
+      "label": "512k",
+      "prompt_tokens": 523118,
+      "mode": "sparse topk=64, all 8 KV heads, R=2, nb=16",
+      "exact_keys": 6,
+      "exact_keys_possible": 6,
+      "ttft_s": null,
+      "prefill_tok_s_low": 1045,
+      "prefill_tok_s_high": 1489,
+      "decode_tok_s_avg": 30.86,
+      "decode_tok_s_peak": 39.8,
+      "vram_hit_rate": 0.164,
+      "nvme_write_gib": 1.11,
+      "nvme_read_gib": 0.19,
+      "nvme_write_mib": 1136.0,
+      "nvme_read_mib": 189.75,
+      "prior_512k_nvme_read_mib": 836.5,
+      "nvme_read_reduction_vs_speed_wave3": 4.41,
+      "report_note": "The written report also records an earlier 512K result of 5/6, missing KEY_5 at depth 0.88. The all-8-head R=2 receipt at this prompt length is 6/6. The Speed Wave 3 512K row read 836.5 MiB and stopped at a 1024-token output cap."
+    },
+    {
+      "label": "1m",
+      "context_length": 1048576,
+      "prompt_tokens": 1035134,
+      "mode": "sparse topk=64, nb=16, Tier 0 + Tier 1 + Tier 2",
+      "exact_keys": 6,
+      "exact_keys_possible": 6,
+      "lock": "LOCK_1M",
+      "ttft_s": 739.3,
+      "prefill_tok_s": 1400,
+      "decode_tok_s_avg": 14.67,
+      "decode_tok_s_peak": 23.6,
+      "mean_accepted_tokens_per_step": 5.49,
+      "vram_hit_rate": 0.05,
+      "global_kv_gib": 32.0,
+      "nvme_write_gib": 35.55,
+      "nvme_read_gib": 18.01,
+      "decode_pcie_stall_ms_per_step": 6.86
+    },
+    {
+      "label": "2m",
+      "context_length": 2097152,
+      "prompt_tokens": 2092163,
+      "mode": "sparse topk=64, nb=16, Tier 0 + Tier 1 + Tier 2",
+      "exact_keys": 5,
+      "exact_keys_possible": 6,
+      "exact_recall": 0.833,
+      "lock": "operational_not_locked",
+      "missed_key": "KEY_5",
+      "missed_depth": 0.88,
+      "ttft_s": 1883.7,
+      "prefill_tok_s": 1111,
+      "decode_tok_s_avg": 8.32,
+      "decode_tok_s_peak": 13.3,
+      "mean_accepted_tokens_per_step": 5.14,
+      "vram_hit_rate": 0.013,
+      "global_kv_gib": 64.0,
+      "tier0_vram_gib": 1.0,
+      "tier1_pinned_ram_gib": 14.0,
+      "nvme_write_gib": 63.09,
+      "nvme_read_gib": 90.39,
+      "decode_pcie_stall_ms_per_step": 11.59,
+      "retrieved_lookback_as_reported": {
+        "KEY_0": "1.92M tokens",
+        "KEY_1": "1.59M tokens",
+        "KEY_2": "1.25M tokens",
+        "KEY_3": "920K tokens",
+        "KEY_4": "585K tokens"
+      }
+    },
+    {
+      "label": "concurrent_2x32k",
+      "waves": 2,
+      "prompt_tokens_each": 64026,
+      "concurrency": 2,
+      "mode": "Wave 5 shared pool, max_num_seqs=2, 1M server",
+      "exact_keys": 24,
+      "exact_keys_possible": 24,
+      "prefill_tok_s": 1073,
+      "decode_tok_s_sum": 52.8,
+      "decode_tok_s_peak": 80.7,
+      "vram_hit_rate": 0.886,
+      "nvme_write_mib": 0.0,
+      "nvme_read_mib": 0.0
+    }
+  ],
+  "speed_waves": [
+    {
+      "wave": "baseline",
+      "change": "PyTorch tiled bridge, CPU gather",
+      "decode_64k_tok_s": 9.45,
+      "ttft_64k_s": 180,
+      "decode_256k_tok_s": null,
+      "decode_512k_tok_s": null,
+      "note": "256K and 512K OOM"
+    },
+    {
+      "wave": "speed_wave_1",
+      "change": "2 GiB GPU slab, SM86 Triton split-K paged attention, GPU index, Sliding DSpark 8192 with 256-byte FP32 RoPE",
+      "decode_64k_tok_s": 70.96,
+      "ttft_64k_s": 148.3
+    },
+    {
+      "wave": "speed_wave_2",
+      "change": "8-break PIECEWISE, DSpark FULL_DECODE_ONLY under PIECEWISE, zero-sync GPU union, O(1) LRU",
+      "decode_64k_tok_s": 95.78,
+      "ttft_64k_s": 36.3,
+      "decode_256k_tok_s": 16.95,
+      "decode_512k_tok_s": 24.2
+    },
+    {
+      "wave": "speed_wave_3",
+      "change": "inclusive Tier 1, batched async H2D, O(n_cand) Triton dedup, write-once 2 MiB NVMe spills",
+      "decode_64k_tok_s": 108.11,
+      "ttft_64k_s": 39.5,
+      "decode_256k_tok_s": 51.42,
+      "decode_512k_tok_s_low": 32.09,
+      "decode_512k_tok_s_high": 39.8,
+      "batched_h2d_ms_for_8mib": 0.87,
+      "dedup_ms_at_2m": 0.105
+    },
+    {
+      "wave": "wave_6",
+      "change": "Exact-BF16 coding and document graders. Opt-in int8_g32 codec, coalesced H2D, O(1) pinned chunk reuse, and a unified 1M 8-head R=4 index.",
+      "coding_64k_tok_s": 92.46,
+      "doc_64k_tok_s": 73.61,
+      "doc_256k_tok_s": 37.56,
+      "int8_64k_tok_s": 60.99,
+      "int8_512k_client_tok_s": 23.23,
+      "int8_512k_engine_window_tok_s": 29.0,
+      "int8_h2d_32_page_ms": 0.4035,
+      "int8_triton_t8_ms": 0.161,
+      "index_1m_8head_r4_gib": 0.791,
+      "index_1m_search_ms": 1.13
+    }
+  ],
+  "reference_points_different_workloads": {
+    "note": "These are not the same prompt, timer, or denominator as the sparse long-context rows above.",
+    "stock_vllm_3090_graph_plus_7token_dspark_median_t3_tok_s": 98.02,
+    "stock_vllm_3090_window_tokens": 65536,
+    "stock_vllm_l4_graph_plus_7token_dspark_median_t3_tok_s": 42.1,
+    "llamacpp_3090_q4km_median_t3_tok_s": 76.13,
+    "llamacpp_3090_q4km_plus_dflash2_median_t3_tok_s": 92.72,
+    "stock_vllm_3090_69632_window_median_t3_tok_s": 103.74,
+    "stock_vllm_3090_69632_t1_client_decode_tok_s": 247.08,
+    "stock_vllm_3090_69632_t2_input_tok_s": 2635.7,
+    "lotar_published_rtx5090_v6h_t3_tok_s": 230.9,
+    "lotar_published_rtx5090_v6h_t1_engine_tok_s": 341,
+    "lotar_published_rtx5090_v6h_t2_input_tok_s": 18524,
+    "lotar_published_rtx5090_v6h_t7": "8/12",
+    "lotar_recipe": "d1f21853f49f4f09096bf73971865e30392c7832",
+    "fixed_width_fusion_scale_buffer_savings_mib": 364.5,
+    "four_launch_t3_stock_tok_s": 101.72,
+    "four_launch_t3_fused_tok_s": 102.18,
+    "hard51_measured_here": false
+  },
+  "precision": {
+    "weights": "Unmodified native checkpoint (0% weight requantization: official NVFP4/MXFP8 MoE experts + native BF16 dense/attention/embeddings/MTP)",
+    "kv_default": "100% exact bfloat16 KV at all 3 tiers",
+    "kv_opt_in": "int8_g32 is experimental and is not the default"
+  },
+  "apples_to_apples_rtx3090": {
+    "hardware": "1x NVIDIA GeForce RTX 3090",
+    "engine": "vLLM 0.35.0",
+    "ours": "Auto-gear dense Phase1LosslessWorker FULL_DECODE_ONLY at <=131072 tokens; 3-tier sparse bridge above that",
+    "rows": [
+      {
+        "context": "4k",
+        "stock": "serves inside a 64K window",
+        "ours_exact_keys": "6/6",
+        "ours_decode_tok_s": 164.71,
+        "ours_nvme_write": 0
+      },
+      {
+        "context": "64k",
+        "stock": "serves",
+        "stock_median_short_t3_65536_window_tok_s": 98.02,
+        "stock_median_t3_69632_window_tok_s": 103.74,
+        "ours_exact_keys": "6/6",
+        "ours_prompt_tokens": 64416,
+        "ours_decode_tok_s": 108.11,
+        "ours_nvme_write_mib": 0.0
+      },
+      {
+        "context": "128k",
+        "stock": "OOM (Crash)",
+        "ours_mode": "phase1 dense FULL_DECODE_ONLY",
+        "ours_exact_keys": "6/6",
+        "ours_prompt_tokens": 127479,
+        "ours_decode_tok_s": 197.55,
+        "ours_nvme_write_mib": 0.0
+      },
+      {
+        "context": "256k",
+        "stock": "OOM (Crash)",
+        "ours_exact_keys": "6/6",
+        "ours_prompt_tokens": 257850,
+        "ours_decode_tok_s_avg": 51.42,
+        "ours_decode_tok_s_peak": 63.4,
+        "ours_nvme_write_mib": 0.0
+      },
+      {
+        "context": "512k",
+        "stock": "OOM (Crash)",
+        "ours_exact_keys": "6/6",
+        "ours_prompt_tokens": 523118,
+        "ours_decode_tok_s_avg": 30.86,
+        "ours_decode_tok_s_peak": 39.8,
+        "ours_nvme_write_gib": 1.11
+      },
+      {
+        "context": "1m",
+        "stock": "OOM (Crash)",
+        "ours_exact_keys": "6/6",
+        "ours_prompt_tokens": 1035134,
+        "ours_decode_tok_s_avg": 14.67,
+        "ours_decode_tok_s_peak": 23.6
+      },
+      {
+        "context": "2m",
+        "stock": "OOM (Crash)",
+        "ours_exact_keys": "5/6",
+        "ours_prompt_tokens": 2092163,
+        "ours_decode_tok_s_avg": 8.32,
+        "ours_decode_tok_s_peak": 13.3,
+        "lock": "operational_not_locked"
+      }
+    ]
+  },
+  "wave6": {
+    "exact_bf16_kv": {
+      "nvme_write_mib": 0.0,
+      "temperature": 0.0,
+      "rows": [
+        {
+          "length": 65536,
+          "prompt_tokens": 64325,
+          "task": "coding_multifile",
+          "passed": true,
+          "hidden_unittest_assertions": "38/38",
+          "files": {
+            "retry_policy.py": 0.15,
+            "limits_config.py": 0.5,
+            "lru_lease_cache.py": 0.85
+          },
+          "decode_tok_s": 92.46,
+          "completion_tokens": 4052,
+          "nvme_write_mib": 0.0
+        },
+        {
+          "length": 65536,
+          "prompt_tokens": 64462,
+          "task": "doc_reconciliation",
+          "passed": true,
+          "fields": "5/5",
+          "hops": "ADR-01..04",
+          "depths": [
+            0.1,
+            0.35,
+            0.65,
+            0.9
+          ],
+          "decode_tok_s": 73.61,
+          "nvme_write_mib": 0.0
+        },
+        {
+          "length": 262144,
+          "prompt_tokens": 261591,
+          "task": "doc_reconciliation",
+          "passed": true,
+          "fields": "5/5",
+          "decode_tok_s": 37.56,
+          "nvme_write_mib": 0.0
+        },
+        {
+          "length": 262144,
+          "prompt_tokens": 260755,
+          "task": "coding_multifile",
+          "passed": false,
+          "finish_reason": "length",
+          "client_decode_tok_s_4096_cap": 66.57,
+          "client_decode_tok_s_8192_cap": 81.26,
+          "client_decode_tok_s_span": [
+            66.6,
+            81.3
+          ],
+          "engine_window_peak_tok_s": 105.4,
+          "nvme_write_mib": 0.0,
+          "note": "greedy temperature=0.0 chain-of-thought repetition until max_tokens; not counted as a pass"
+        }
+      ]
+    },
+    "int8_g32": {
+      "default": false,
+      "page_bytes": 139264,
+      "reduction_vs_bf16": 1.882,
+      "gib_at_1m": 17.0,
+      "triton_t8_ms": 0.161,
+      "h2d_32_page_single_dma_ms": 0.4035,
+      "live_bf16_parity_max_abs": "<0.001",
+      "sink_page_0": "bit-exact bfloat16",
+      "index_1m_8head_r4_bytes": 849674496,
+      "index_1m_8head_r4_gib": 0.791,
+      "index_1m_search_ms": 1.13,
+      "live": [
+        {
+          "context": "64k",
+          "prompt_tokens": 64416,
+          "exact_keys": "6/6",
+          "decode_tok_s": 60.99,
+          "decode_tok_s_reported": 61.0,
+          "nvme_write_mib": 0.0
+        },
+        {
+          "context": "256k",
+          "needle_exact_keys": "6/6",
+          "needle_prompt_tokens": 257850,
+          "needle_decode_tok_s": 20.2,
+          "adr_fields": "5/5",
+          "adr_prompt_tokens": 261591,
+          "adr_decode_tok_s": 24.9,
+          "nvme_write_mib": 0.0
+        },
+        {
+          "context": "512k",
+          "prompt_tokens": 523118,
+          "exact_keys": "6/6",
+          "client_decode_tok_s": 23.23,
+          "engine_window_tok_s": 29.0,
+          "nvme_write_mib": 0.0,
+          "exact_bf16_nvme_write_gib": 1.11
+        }
+      ],
+      "negative_256k_needles": [
+        {
+          "exact_keys": "0/6",
+          "finish_reason": "length",
+          "max_tokens": 1024,
+          "decode_tok_s": 34.62
+        },
+        {
+          "exact_keys": "0/6",
+          "finish_reason": "length",
+          "max_tokens": 2048,
+          "decode_tok_s": 41.11
+        }
+      ],
+      "why_exact_bf16_stays_default": "Logit perturbations under 0.004 on native-NVFP4-expert NoPE layers caused occasional chain-of-thought self-doubt loops on 256K needles. Pinning 17 GiB inside a 31 GiB WSL2 VM hits Linux shared memory near 26 GiB. A fit needs >= 44-48 GiB host RAM or about 12 GiB of Tier-1. The natural host is 128 GB UMA Blackwell / DGX Spark with native MXFP8 32-element blocks."
+    }
+  },
+  "external_hardware_reference": {
+    "note": "Not the 1x RTX 3090 apples-to-apples table. Different GPU, quantized weights, or a published recipe.",
+    "colab_l4_stock_vllm_median_short_t3_tok_s": 42.1,
+    "llamacpp_3090_q4km_median_t3_tok_s": 76.13,
+    "llamacpp_3090_q4km_plus_dflash2_median_t3_tok_s": 92.72,
+    "lotar_published_rtx5090_v6h_t3_tok_s": 230.9,
+    "lotar_published_rtx5090_341_tok_s": {
+      "rate_engine_tok_s": 341,
+      "measured_at": "64K inside a 256K configured window",
+      "published_window_tokens": 262144
+    },
+    "lotar_published_rtx5090_v6h_t2_input_tok_s": 18524,
+    "lotar_recipe": "d1f21853f49f4f09096bf73971865e30392c7832",
+    "hard51_measured_here": false
+  }
+}
